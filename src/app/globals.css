@@ -8,6 +8,19 @@
   --nb-green: #4CAF50;
   --nb-orange: #FF9800;
   --nb-paper: #FFFBEB;
+
+  /* Y2K Messenger accents */
+  --y2k-pink: #FF1493;
+  --y2k-pink-soft: #FCE4F4;
+  --y2k-lavender: #E8D8FC;
+  --y2k-teal: #22C3B9;
+  --y2k-lime: #7EE248;
+
+  /* Anime-style cel-shaded custom cursors matching theme (refined 24px-scale inside 32x32 canvas) */
+  --cursor-anime-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4.5 3.5L19.5 11.8L12.8 13.5L15.4 20.8L12.2 22L9.5 14.7L4.5 19Z' fill='%23000000' transform='translate(1.2 1.4)'/%3E%3Cpath d='M3.5 2.5L18.5 10.8L11.8 12.5L14.4 19.8L11.2 21L8.5 13.7L3.5 18Z' fill='%23FFEB3B' stroke='%23000000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M5.6 5.6L13.8 10.2L9.9 11.2L5.6 14.8Z' fill='%23FFF59D'/%3E%3Cpath d='M6 6.2L9.4 8.2L6.2 10.6Z' fill='%23FFFFFF'/%3E%3Cpath d='M21 2L21.8 4.2L24 5L21.8 5.8L21 8L20.2 5.8L18 5L20.2 4.2Z' fill='%23FF1493' stroke='%23000000' stroke-width='0.9' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+  --cursor-anime-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8.5 2.5L9.3 4.5L11.3 5.2L9.3 5.9L8.5 7.9L7.7 5.9L5.7 5.2L7.7 4.5Z' fill='%23FFEB3B' stroke='%23000000' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cg stroke='%23000000' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M10.5 10.5V6C10.5 4.5 13 4.5 13 6V12.5H14C15 12.5 15.5 11.6 16.5 11.6C17.6 11.6 18 12.5 18 13.4H18.8C20 13.4 20.8 14.2 20.8 15.4V18.3C20.8 20.9 18.9 22.8 16 22.8H12.6C10.7 22.8 9.4 21.6 8.7 19.8L6.9 15.8C6.3 14.4 8.2 13.4 9.3 14.6L10.5 16Z' fill='%23FFFFFF'/%3E%3Cpath d='M11.6 22.2H18.9V24.9H11.6Z' fill='%23FF1493'/%3E%3C/g%3E%3Ccircle cx='15.4' cy='17.8' r='1.1' fill='%23FF8CCB'/%3E%3Cpath d='M13 13.4V15.8M15.4 13.4V15.8M17.8 14.2V16.1' stroke='%23000000' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M22.2 4.8L23 6.6L24.8 7.3L23 8L22.2 9.8L21.4 8L19.6 7.3L21.4 6.6Z' fill='%232196F3' stroke='%23000000' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 10 4, pointer;
+  --cursor-anime-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M11.5 7.5H20.5M11.5 24.5H20.5M16 7.5V24.5' stroke='%23000000' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M11.5 7.5H20.5M11.5 24.5H20.5M16 7.5V24.5' stroke='%23FFEB3B' stroke-width='1.8' stroke-linecap='round'/%3E%3Crect x='14' y='5.5' width='4' height='4' transform='rotate(45 16 7.5)' fill='%23FF1493' stroke='%23000000' stroke-width='1'/%3E%3Crect x='14' y='22.5' width='4' height='4' transform='rotate(45 16 24.5)' fill='%23FF1493' stroke='%23000000' stroke-width='1'/%3E%3C/svg%3E") 16 16, text;
+  --cursor-anime-not-allowed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8.5' fill='%23FF5252' stroke='%23000000' stroke-width='2.2'/%3E%3Cpath d='M12.5 12.5L19.5 19.5M19.5 12.5L12.5 19.5' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, not-allowed;
 }
 
 * {
@@ -23,6 +36,35 @@ body {
   font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 400;
   min-height: 100%;
+  cursor: var(--cursor-anime-default);
+}
+
+a,
+button,
+[role="button"],
+select,
+summary,
+label[for],
+.cursor-pointer {
+  cursor: var(--cursor-anime-pointer);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+textarea,
+[contenteditable="true"] {
+  cursor: var(--cursor-anime-text);
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled,
+[aria-disabled="true"] {
+  cursor: var(--cursor-anime-not-allowed);
 }
 
 h1,
@@ -75,7 +117,7 @@ h6 {
   border-radius: 0px;
   font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 700;
-  cursor: pointer;
+  cursor: var(--cursor-anime-pointer);
   transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
 }
 
@@ -172,7 +214,7 @@ button:focus-visible {
 
 .nb-btn:disabled {
   opacity: 0.55;
-  cursor: not-allowed;
+  cursor: var(--cursor-anime-not-allowed);
 }
 
 /* Form Controls */
@@ -206,9 +248,115 @@ button:focus-visible {
   padding: 5px 8px;
 }
 
+/* Y2K Messenger Grid & Window Chrome (8px/24px spatial grid) */
+.y2k-grid-bg {
+  background-color: #20c4bb;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.y2k-mono {
+  font-family: var(--font-y2k-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.y2k-win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  border-radius: 3px;
+  box-shadow: 1.5px 1.5px 0px #000000;
+  cursor: var(--cursor-anime-pointer);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+}
+
+.y2k-win-btn:hover {
+  background-color: #ffeb3b;
+  transform: translate(-1px, -1px);
+  box-shadow: 2.5px 2.5px 0px #000000;
+}
+
+.y2k-win-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+/* Anime click sparkle burst */
+.anime-click-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.anime-click-ring {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ff1493;
+  border-radius: 9999px;
+  animation: anime-ring-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anime-click-star {
+  position: absolute;
+  left: -4.5px;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
+  background-color: var(--star-color, #ffeb3b);
+  border: 1px solid #000000;
+  clip-path: polygon(
+    50% 0%,
+    64% 36%,
+    100% 50%,
+    64% 64%,
+    50% 100%,
+    36% 64%,
+    0% 50%,
+    36% 36%
+  );
+  animation: anime-star-fly 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes anime-ring-pop {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes anime-star-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(var(--star-scale, 1)) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 18px), var(--ty, -18px))
+      scale(0.15) rotate(90deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nb-card-interactive,
-  .nb-btn {
+  .nb-btn,
+  .y2k-win-btn {
     transition: none;
   }
   .nb-card-interactive:hover,
@@ -221,7 +369,13 @@ button:focus-visible {
   .nb-btn-surface:hover:not(:disabled),
   .nb-btn-surface:active:not(:disabled),
   .nb-btn-accent-yellow:hover:not(:disabled),
-  .nb-btn-accent-yellow:active:not(:disabled) {
+  .nb-btn-accent-yellow:active:not(:disabled),
+  .y2k-win-btn:hover,
+  .y2k-win-btn:active {
     transform: none;
+  }
+  .anime-click-ring,
+  .anime-click-star {
+    display: none;
   }
 }
