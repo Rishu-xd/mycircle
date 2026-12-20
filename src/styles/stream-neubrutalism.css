@@ -1,0 +1,261 @@
+@layer stream, stream-overrides;
+
+@import "stream-chat-react/dist/css/index.css" layer(stream);
+
+@layer stream-overrides {
+  .str-chat {
+    --str-chat__font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+    --str-chat__typography-font-family-sans: var(--font-space-grotesk), sans-serif;
+
+    /* Core Neubrutalist Palette */
+    --str-chat__accent-primary: #000000;
+    --str-chat__accent-success: #4CAF50;
+    --str-chat__accent-error: #FF5252;
+    --str-chat__accent-neutral: #000000;
+
+    /* Text */
+    --str-chat__text-primary: #000000;
+    --str-chat__text-secondary: #1f1f1f;
+    --str-chat__text-tertiary: #4a4a4a;
+    --str-chat__text-link: #0d47a1;
+    --str-chat__text-on-accent: #ffffff;
+    --str-chat__text-on-inverse: #ffffff;
+
+    /* Restrained conversation backgrounds */
+    --str-chat__background-core-app: #fffdf7;
+    --str-chat__background-core-elevation-0: #ffffff;
+    --str-chat__background-core-elevation-1: #fffdf7;
+    --str-chat__background-core-elevation-2: #ffffff;
+    --str-chat__background-core-elevation-3: #FFEB3B;
+    --str-chat__background-core-surface-default: #ffffff;
+    --str-chat__background-core-surface-subtle: #fff6d6;
+    --str-chat__background-core-surface-card: #ffffff;
+    --str-chat__background-core-surface-strong: #FFEB3B;
+    --str-chat__background-core-inverse: #000000;
+    --str-chat__background-core-highlight: #FFEB3B;
+
+    /* Borders */
+    --str-chat__border-core-default: #000000;
+    --str-chat__border-core-subtle: #000000;
+    --str-chat__border-core-strong: #000000;
+    --str-chat__border-core-inverse: #ffffff;
+    --str-chat__border-utility-focused: #2196F3;
+    --str-chat__focus-outline-color: #2196F3;
+    --str-chat__focus-outline: 3px solid #2196F3;
+    --str-chat__focus-outline-offset: 2px;
+
+    /* Sharp corners everywhere */
+    --str-chat__radius-xs: 0px;
+    --str-chat__radius-sm: 0px;
+    --str-chat__radius-md: 0px;
+    --str-chat__radius-lg: 0px;
+    --str-chat__radius-xl: 0px;
+    --str-chat__radius-2xl: 0px;
+    --str-chat__radius-3xl: 0px;
+    --str-chat__radius-4xl: 0px;
+    --str-chat__radius-max: 0px;
+    --str-chat__message-bubble-radius-group-middle: 0px;
+    --str-chat__message-bubble-radius-group-bottom: 0px;
+    --str-chat__message-bubble-radius-tail: 0px;
+    --str-chat__message-bubble-radius-attachment: 0px;
+    --str-chat__message-bubble-radius-attachment-inline: 0px;
+    --str-chat__button-radius-lg: 0px;
+    --str-chat__button-radius-md: 0px;
+    --str-chat__button-radius-full: 0px;
+
+    /* Hard shadows, zero blur */
+    --str-chat__box-shadow-2: 4px 4px 0px #000000;
+    --str-chat__box-shadow-3: 6px 6px 0px #000000;
+
+    /* Incoming vs outgoing bubbles */
+    --str-chat__chat-bg-incoming: #ffffff;
+    --str-chat__chat-text-incoming: #000000;
+    --str-chat__chat-border-incoming: #000000;
+    --str-chat__chat-border-on-chat-incoming: #000000;
+    --str-chat__chat-bg-attachment-incoming: #FFFBEB;
+
+    --str-chat__chat-bg-outgoing: #FFEB3B;
+    --str-chat__chat-text-outgoing: #000000;
+    --str-chat__chat-border-outgoing: #000000;
+    --str-chat__chat-border-on-chat-outgoing: #000000;
+    --str-chat__chat-bg-attachment-outgoing: #fff3a1;
+
+    --str-chat__chat-text-timestamp: #3d3d3d;
+    --str-chat__chat-text-typing-indicator: #000000;
+    --str-chat__chat-text-system: #000000;
+
+    /* Avatars & presence */
+    --str-chat__avatar-bg-default: #2196F3;
+    --str-chat__avatar-text-default: #000000;
+    --str-chat__presence-bg-online: #4CAF50;
+    --str-chat__presence-bg-offline: #9e9e9e;
+    --str-chat__presence-border: #000000;
+
+    /* Reactions */
+    --str-chat__reaction-bg: #ffffff;
+    --str-chat__reaction-border: #000000;
+    --str-chat__reaction-text: #000000;
+
+    /* Buttons */
+    --str-chat__button-primary-bg: #000000;
+    --str-chat__button-primary-text: #000000;
+    --str-chat__button-primary-text-on-accent: #ffffff;
+    --str-chat__button-primary-border: #000000;
+    --str-chat__button-secondary-bg: #ffffff;
+    --str-chat__button-secondary-border: #000000;
+
+    /* Spacing */
+    --str-chat__message-max-width: 520px;
+    --str-chat__message-composer-padding: 14px;
+  }
+
+  .str-chat__channel {
+    height: 100%;
+    background: #fffdf7;
+  }
+
+  .str-chat__main-panel {
+    height: 100%;
+    background: #fffdf7;
+  }
+
+  .str-chat__list {
+    background: #fffdf7;
+    padding: 16px 18px;
+  }
+
+  .str-chat__ul {
+    gap: 10px;
+  }
+
+  .str-chat__message-bubble {
+    border: 3px solid #000000 !important;
+    box-shadow: 4px 4px 0px #000000 !important;
+    padding: 10px 14px !important;
+  }
+
+  .str-chat__message--me .str-chat__message-bubble {
+    background: #FFEB3B !important;
+    color: #000000 !important;
+  }
+
+  .str-chat__message--other .str-chat__message-bubble {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .str-chat__avatar {
+    border: 2px solid #000000;
+    border-radius: 0px !important;
+    font-weight: 700;
+  }
+
+  .str-chat__avatar-image,
+  .str-chat__avatar-fallback {
+    border-radius: 0px !important;
+  }
+
+  .str-chat__message-data,
+  .str-chat__message-simple-timestamp,
+  .str-chat__message-timestamp {
+    font-size: 11px;
+    font-weight: 600;
+    color: #3f3f46;
+  }
+
+  .str-chat__date-separator {
+    padding: 10px 0;
+  }
+
+  .str-chat__date-separator-line {
+    background-color: #000000;
+    height: 2px;
+  }
+
+  .str-chat__date-separator-date {
+    background: #FFFBEB;
+    border: 2px solid #000000;
+    padding: 2px 10px;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #000000;
+  }
+
+  .str-chat__typing-indicator {
+    background: transparent;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 16px;
+  }
+
+  .str-chat__message-composer {
+    border-top: 4px solid #000000;
+    background: #FFFBEB;
+    padding: 14px 16px;
+  }
+
+  .str-chat__message-composer-container {
+    border: 3px solid #000000 !important;
+    background: #ffffff !important;
+    box-shadow: 4px 4px 0px #000000 !important;
+    border-radius: 0px !important;
+    padding: 6px 8px !important;
+  }
+
+  .str-chat__message-composer-container:focus-within {
+    outline: 3px solid #2196F3;
+    outline-offset: 2px;
+  }
+
+  .str-chat__send-button {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 3px 3px 0px #2196F3 !important;
+    border-radius: 0px !important;
+    min-width: 40px;
+    height: 40px;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+
+  .str-chat__send-button:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px #FFEB3B !important;
+  }
+
+  .str-chat__send-button:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #2196F3 !important;
+  }
+
+  .str-chat__send-button:disabled {
+    background: #d4d4d8 !important;
+    color: #52525b !important;
+    box-shadow: none !important;
+  }
+
+  .str-chat__message-reactions-container .str-chat__message-reaction {
+    border: 2px solid #000000;
+    box-shadow: 2px 2px 0px #000000;
+    border-radius: 0px;
+  }
+
+  .str-chat__context-menu {
+    border: 3px solid #000000;
+    box-shadow: 5px 5px 0px #000000;
+    border-radius: 0px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .str-chat__send-button {
+      transition: none;
+    }
+    .str-chat__send-button:hover:not(:disabled),
+    .str-chat__send-button:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
