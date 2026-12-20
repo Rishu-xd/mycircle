@@ -31,14 +31,14 @@ export default async function GroupPage({
   if (groupError || !group) {
     return (
       <div className="mx-auto max-w-xl py-12">
-        <div className="nb-card bg-white p-8 text-center">
-          <div className="mx-auto inline-flex border-3 border-black bg-[#FF5252] p-3 shadow-[4px_4px_0_#000000]">
+        <div className="nb-card p-8 text-center">
+          <div className="mx-auto inline-flex border-3 border-black bg-[#FF5252] p-3 text-black shadow-[4px_4px_0_#000000]">
             <Lock className="h-7 w-7" />
           </div>
           <h1 className="mt-4 text-3xl font-bold">
             Circle Locked or Not Found
           </h1>
-          <p className="mt-2 text-sm text-neutral-800">
+          <p className="mt-2 text-sm text-neutral-800 dark:text-[#C5C7E0]">
             This circle either does not exist or is private and restricted to
             members only.
           </p>

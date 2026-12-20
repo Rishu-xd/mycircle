@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -60,16 +61,19 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFBEB] px-4 py-10">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#FFFBEB] px-4 py-10 dark:bg-[#0B0C14]">
+      <div className="fixed right-4 top-4 z-30">
+        <ThemeSwitcher />
+      </div>
       <Link
         href="/"
-        className="mb-6 border-3 border-black bg-[#FFEB3B] px-4 py-1.5 text-lg font-bold shadow-[4px_4px_0_#000000]"
+        className="mb-6 border-3 border-black bg-[#FFEB3B] px-4 py-1.5 text-lg font-bold text-black shadow-[4px_4px_0_#000000]"
       >
         MYCIRCLE
       </Link>
 
-      <div className="w-full max-w-md border-4 border-black bg-white p-7 shadow-[8px_8px_0_#000000]">
-        <div className="inline-flex items-center gap-2 border-2 border-black bg-[#2196F3] px-2.5 py-1 text-xs font-bold uppercase">
+      <div className="nb-card w-full max-w-md p-7">
+        <div className="inline-flex items-center gap-2 border-2 border-black bg-[#2196F3] px-2.5 py-1 text-xs font-bold uppercase text-black">
           <Sparkles className="h-3.5 w-3.5" />
           New Account
         </div>

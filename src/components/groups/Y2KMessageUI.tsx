@@ -40,6 +40,7 @@ import {
   type DateSeparatorProps,
 } from "stream-chat-react";
 import type { MessageUIComponentProps } from "stream-chat-react";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 export interface Y2KChatMeta {
   ownerIds: Set<string>;
@@ -61,13 +62,22 @@ const AVATAR_BG_PALETTE = [
   "#55B6FF", // bright sky blue
 ];
 
-const USERNAME_COLORS = [
+const USERNAME_COLORS_LIGHT = [
   "#5E38D6", // indigo-purple
   "#C81978", // bold magenta
   "#157B53", // emerald green
   "#2A5BC4", // periwinkle blue
   "#A84A00", // warm amber
   "#7C229E", // violet
+];
+
+const USERNAME_COLORS_DARK = [
+  "#B79CFF", // bright lavender
+  "#FF70C0", // neon pink
+  "#5EEAD4", // cyber mint
+  "#7DD3FC", // sky cyan
+  "#FBBF24", // warm gold
+  "#F0ABFC", // pastel orchid
 ];
 
 function hashString(input: string): number {
@@ -358,6 +368,7 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
   const threadInstance = useThreadContext();
   const { t } = useTranslationContext();
   const { ownerIds, currentUserId } = useContext(Y2KChatMetaContext);
+  const { theme } = useTheme();
   const [isBounceDialogOpen, setIsBounceDialogOpen] = useState(false);
   const reminder = useMessageReminder(message.id);
 
@@ -402,7 +413,9 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
   const displayName =
     message.user?.name || message.user?.id || "anon";
   const userHash = hashString(userId);
-  const usernameColor = USERNAME_COLORS[userHash % USERNAME_COLORS.length];
+  const palette =
+    theme === "dark" ? USERNAME_COLORS_DARK : USERNAME_COLORS_LIGHT;
+  const usernameColor = palette[userHash % palette.length];
   const isOwner = ownerIds.has(userId);
   const isCurrentUser = isMe || userId === currentUserId;
   const primaryBadge = BADGE_CYCLE[userHash % BADGE_CYCLE.length];
@@ -461,7 +474,7 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
   if (message.type === "system") {
     return (
       <div className="my-1 flex justify-center">
-        <span className="y2k-mono inline-flex items-center gap-1.5 rounded-[8px] border-2 border-black bg-[#FFFBEB] px-3 py-1 text-[11px] font-bold text-black shadow-[2px_2px_0_#000000]">
+        <span className="y2k-mono inline-flex items-center gap-1.5 rounded-[8px] border-2 border-black bg-[#FFFBEB] px-3 py-1 text-[11px] font-bold text-black shadow-[2px_2px_0_#000000] dark:border-[#555988] dark:bg-[#1C1F35] dark:text-[#F5F5FF]">
           {message.text}
         </span>
       </div>
@@ -545,7 +558,7 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
 
                     <div className="flex shrink-0 items-center gap-1">
                       <MessageStatusComp />
-                      <MessageTimestampComp customClass="y2k-mono text-[10px] font-medium text-neutral-500" />
+                      <MessageTimestampComp customClass="y2k-mono text-[10px] font-medium text-neutral-500 dark:text-[#A9ACD0]" />
                       {isEdited && <MessageEditedIndicatorComp />}
                     </div>
                   </div>

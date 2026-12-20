@@ -6,6 +6,7 @@ import { getStreamEnv } from "@/lib/stream/server";
 import { ensureUserProfile, loadGroupsWithMeta } from "@/lib/groups/server";
 import { CopyPromptButton } from "@/components/interests/CopyPromptButton";
 import { PersonalAIImportCard } from "@/components/interests/PersonalAIImportCard";
+import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 import type { GroupCardData } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -37,10 +38,10 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFBEB] text-black">
-      <header className="border-b-4 border-black bg-[#FFEB3B]">
+    <div className="min-h-screen bg-[#FFFBEB] text-black dark:bg-[#0B0C14] dark:text-[#F5F5FF]">
+      <header className="border-b-4 border-black bg-[#FFEB3B] text-black dark:border-[#3F4368] dark:bg-[#121322] dark:text-[#F5F5FF]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5 border-3 border-black bg-white px-3.5 py-1.5 font-bold shadow-[4px_4px_0_#000000]">
+          <div className="flex items-center gap-2.5 border-3 border-black bg-white px-3.5 py-1.5 font-bold text-black shadow-[4px_4px_0_#000000] dark:bg-[#FFEB3B]">
             <span className="inline-block h-3.5 w-3.5 border-2 border-black bg-[#FF5252]" />
             <span className="text-xl tracking-tight">MYCIRCLE</span>
           </div>
@@ -70,6 +71,7 @@ export default async function HomePage() {
                 </Link>
               </>
             )}
+            <ThemeSwitcher />
           </div>
         </div>
       </header>
@@ -94,13 +96,13 @@ export default async function HomePage() {
 
         <section className="grid items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-block border-3 border-black bg-[#FF9800] px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-[3px_3px_0_#000000]">
+            <div className="inline-block border-3 border-black bg-[#FF9800] px-3 py-1 text-xs font-bold uppercase tracking-wider text-black shadow-[3px_3px_0_#000000]">
               Interest-Matched Group Chat
             </div>
 
             <h1 className="mt-5 text-4xl font-bold leading-[1.02] sm:text-6xl">
               SMALL CIRCLES.
-              <span className="mt-1 block bg-[#FFEB3B] px-2 py-1 border-3 border-black shadow-[6px_6px_0_#000000] w-fit">
+              <span className="mt-1 block w-fit border-3 border-black bg-[#FFEB3B] px-2 py-1 text-black shadow-[6px_6px_0_#000000]">
                 REAL CONVERSATIONS.
               </span>
             </h1>
@@ -134,12 +136,12 @@ export default async function HomePage() {
           </div>
 
           <div className="grid gap-5 lg:col-span-5">
-            <div className="nb-card bg-[#2196F3] p-6">
+            <div className="nb-card bg-[#2196F3] p-6 text-black">
               <div className="flex items-center justify-between">
-                <span className="border-2 border-black bg-white px-2.5 py-1 text-xs font-bold uppercase">
+                <span className="border-2 border-black bg-white px-2.5 py-1 text-xs font-bold uppercase text-black">
                   LIVE DEMO PREVIEW
                 </span>
-                <span className="border-2 border-black bg-[#4CAF50] px-2.5 py-1 text-xs font-bold">
+                <span className="border-2 border-black bg-[#4CAF50] px-2.5 py-1 text-xs font-bold text-black">
                   4 ONLINE
                 </span>
               </div>
@@ -151,13 +153,13 @@ export default async function HomePage() {
               </p>
 
               <div className="mt-5 space-y-3">
-                <div className="border-3 border-black bg-white p-3 shadow-[4px_4px_0_#000000]">
+                <div className="border-3 border-black bg-white p-3 text-black shadow-[4px_4px_0_#000000] dark:border-[#4D517A] dark:bg-[#161827] dark:text-[#F5F5FF]">
                   <p className="text-xs font-bold">MAYA · 10:14 AM</p>
                   <p className="mt-0.5 text-sm">
                     Just pushed the sharp-corner UI kit! Who wants to test?
                   </p>
                 </div>
-                <div className="ml-6 border-3 border-black bg-[#FFEB3B] p-3 shadow-[4px_4px_0_#000000]">
+                <div className="ml-6 border-3 border-black bg-[#FFEB3B] p-3 text-black shadow-[4px_4px_0_#000000]">
                   <p className="text-xs font-bold">YOU · 10:15 AM</p>
                   <p className="mt-0.5 text-sm">
                     Jumping in right now — loving the bold contrast.
@@ -178,50 +180,50 @@ export default async function HomePage() {
         </div>
 
         <section className="mt-16 grid gap-6 md:grid-cols-3">
-          <div className="nb-card bg-white p-6">
-            <div className="inline-flex border-3 border-black bg-[#FFEB3B] p-2.5 shadow-[3px_3px_0_#000000]">
+          <div className="nb-card bg-white p-6 dark:bg-[#151726]">
+            <div className="inline-flex border-3 border-black bg-[#FFEB3B] p-2.5 text-black shadow-[3px_3px_0_#000000]">
               <Sparkles className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-xl font-bold">Interest & AI Matching</h3>
-            <p className="mt-2 text-sm leading-relaxed">
+            <p className="mt-2 text-sm leading-relaxed dark:text-[#C5C7E0]">
               Define your interests and AI profile summary in Supabase to get
               matched into the most relevant circles automatically.
             </p>
           </div>
 
-          <div className="nb-card bg-white p-6">
-            <div className="inline-flex border-3 border-black bg-[#4CAF50] p-2.5 shadow-[3px_3px_0_#000000]">
+          <div className="nb-card bg-white p-6 dark:bg-[#151726]">
+            <div className="inline-flex border-3 border-black bg-[#4CAF50] p-2.5 text-black shadow-[3px_3px_0_#000000]">
               <MessageSquare className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-xl font-bold">Real-Time Stream Chat</h3>
-            <p className="mt-2 text-sm leading-relaxed">
+            <p className="mt-2 text-sm leading-relaxed dark:text-[#C5C7E0]">
               Instant message delivery, typing indicators, live online presence,
               read receipts, and persistent history out of the box.
             </p>
           </div>
 
-          <div className="nb-card bg-white p-6">
-            <div className="inline-flex border-3 border-black bg-[#FF5252] p-2.5 shadow-[3px_3px_0_#000000]">
+          <div className="nb-card bg-white p-6 dark:bg-[#151726]">
+            <div className="inline-flex border-3 border-black bg-[#FF5252] p-2.5 text-black shadow-[3px_3px_0_#000000]">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-xl font-bold">Server-Verified Access</h3>
-            <p className="mt-2 text-sm leading-relaxed">
+            <p className="mt-2 text-sm leading-relaxed dark:text-[#C5C7E0]">
               Supabase RLS and server-side token minting keep private group
               channels locked strictly to verified circle members.
             </p>
           </div>
         </section>
 
-        <section className="mt-12 border-4 border-black bg-white p-6 shadow-[8px_8px_0_#000000] sm:flex sm:items-center sm:justify-between">
+        <section className="nb-card mt-12 p-6 sm:flex sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="border-3 border-black bg-[#2196F3] p-3 shadow-[3px_3px_0_#000000]">
+            <div className="border-3 border-black bg-[#2196F3] p-3 text-black shadow-[3px_3px_0_#000000]">
               <Users className="h-7 w-7" />
             </div>
             <div>
               <h3 className="text-xl font-bold">
                 Ready to start your own circle?
               </h3>
-              <p className="text-sm">
+              <p className="text-sm dark:text-[#C5C7E0]">
                 Sign up in seconds, pick your interests, and open a live room.
               </p>
             </div>

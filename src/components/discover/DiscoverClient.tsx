@@ -41,7 +41,7 @@ export function DiscoverClient({
 
   return (
     <div className="space-y-6">
-      <div className="nb-card bg-[#2196F3] p-6">
+      <div className="nb-card bg-[#2196F3] p-6 text-black">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <span className="nb-badge bg-white text-black">DISCOVER</span>
@@ -64,7 +64,7 @@ export function DiscoverClient({
         </div>
       </div>
 
-      <div className="nb-card bg-white p-4">
+      <div className="nb-card p-4">
         <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-6">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2" />
@@ -111,7 +111,7 @@ export function DiscoverClient({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="nb-card bg-white p-10 text-center">
+        <div className="nb-card p-10 text-center">
           <h2 className="text-2xl font-bold">No matching circles found</h2>
           <p className="mx-auto mt-2 max-w-md text-sm">
             Try clearing your search filters or create a brand-new circle around

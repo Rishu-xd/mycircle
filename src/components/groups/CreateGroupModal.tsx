@@ -103,8 +103,8 @@ export function CreateGroupModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto border-4 border-black bg-[#FFFBEB] p-6 shadow-[8px_8px_0_#000000]">
-        <div className="flex items-center justify-between border-b-3 border-black pb-4">
+      <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto border-4 border-black bg-[#FFFBEB] p-6 shadow-[8px_8px_0_#000000] dark:border-[#4D517A] dark:bg-[#151726]">
+        <div className="flex items-center justify-between border-b-3 border-black pb-4 dark:border-[#3F4368]">
           <div>
             <span className="nb-badge bg-[#FFEB3B] text-black">NEW CIRCLE</span>
             <h2 id="create-circle-title" className="mt-2 text-2xl font-bold">
@@ -224,8 +224,8 @@ export function CreateGroupModal({
                     onClick={() => toggleInterest(tag)}
                     className={`border-2 border-black px-2.5 py-1 text-xs font-bold transition-colors ${
                       selected
-                        ? "bg-[#FFEB3B] shadow-[2px_2px_0_#000000]"
-                        : "bg-white hover:bg-[#FFF6D6]"
+                        ? "bg-[#FFEB3B] text-black shadow-[2px_2px_0_#000000]"
+                        : "bg-white text-black hover:bg-[#FFF6D6] dark:border-[#4D517A] dark:bg-[#1E2136] dark:text-[#F5F5FF] dark:hover:bg-[#2A2E4A]"
                     }`}
                   >
                     {selected ? "✓ " : "+ "}
@@ -260,23 +260,23 @@ export function CreateGroupModal({
             </div>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-3 border-3 border-black bg-white p-3 shadow-[3px_3px_0_#000000]">
+          <label className="flex cursor-pointer items-center gap-3 border-3 border-black bg-white p-3 shadow-[3px_3px_0_#000000] dark:border-[#4D517A] dark:bg-[#1E2136]">
             <input
               type="checkbox"
               checked={isPrivate}
               onChange={(e) => setIsPrivate(e.target.checked)}
-              className="h-4 w-4 accent-black"
+              className="h-4 w-4 accent-black dark:accent-[#FF1493]"
             />
             <div>
               <span className="block text-sm font-bold">Private Circle</span>
-              <span className="block text-xs text-neutral-700">
+              <span className="block text-xs text-neutral-700 dark:text-[#B8BAD4]">
                 Only visible to members you add directly. Stream channel access
                 remains locked to members.
               </span>
             </div>
           </label>
 
-          <div className="flex justify-end gap-3 border-t-3 border-black pt-4">
+          <div className="flex justify-end gap-3 border-t-3 border-black pt-4 dark:border-[#3F4368]">
             <button
               type="button"
               onClick={onClose}

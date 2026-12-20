@@ -236,8 +236,8 @@ export function PersonalAIImportCard({
   }
 
   return (
-    <section className="nb-card bg-white p-5 sm:p-6">
-      <div className="flex flex-col justify-between gap-4 border-b-3 border-black pb-5 lg:flex-row lg:items-center">
+    <section className="nb-card p-5 sm:p-6">
+      <div className="flex flex-col justify-between gap-4 border-b-3 border-black pb-5 lg:flex-row lg:items-center dark:border-[#3F4368]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="nb-badge bg-[#FFEB3B] text-black">
@@ -251,13 +251,13 @@ export function PersonalAIImportCard({
           <h2 className="mt-2.5 text-2xl font-bold sm:text-3xl">
             Import Your Interests From Your Personal AI
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-neutral-800">
+          <p className="mt-1 max-w-2xl text-sm text-neutral-800 dark:text-[#C5C7E0]">
             Copy our prompt into ChatGPT, Claude, or Gemini to generate your{" "}
-            <code className="border border-black bg-[#FFFBEB] px-1.5 py-0.5 text-xs font-bold">
+            <code className="border border-black bg-[#FFFBEB] px-1.5 py-0.5 text-xs font-bold text-black dark:border-[#4D517A] dark:bg-[#1E2136] dark:text-[#FFEB3B]">
               me.md
             </code>{" "}
             or{" "}
-            <code className="border border-black bg-[#FFFBEB] px-1.5 py-0.5 text-xs font-bold">
+            <code className="border border-black bg-[#FFFBEB] px-1.5 py-0.5 text-xs font-bold text-black dark:border-[#4D517A] dark:bg-[#1E2136] dark:text-[#FFEB3B]">
               .json
             </code>{" "}
             profile, then paste, drag &amp; drop, or browse the file below to set
@@ -285,7 +285,7 @@ export function PersonalAIImportCard({
       </div>
 
       {showPrompt && (
-        <div className="mt-4 border-3 border-black bg-[#FFFBEB] p-4 shadow-[4px_4px_0_#000000]">
+        <div className="mt-4 border-3 border-black bg-[#FFFBEB] p-4 shadow-[4px_4px_0_#000000] dark:border-[#4D517A] dark:bg-[#1E2136]">
           <div className="mb-2 flex items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wider">
               Prompt for your Personal AI
@@ -296,7 +296,7 @@ export function PersonalAIImportCard({
               className="px-3 py-1 text-xs"
             />
           </div>
-          <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words border-2 border-black bg-white p-3 text-xs leading-relaxed">
+          <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words border-2 border-black bg-white p-3 text-xs leading-relaxed text-black dark:border-[#4D517A] dark:bg-[#0D0E18] dark:text-[#E8E9FA]">
             {PERSONAL_AI_PROMPT}
           </pre>
         </div>
@@ -312,10 +312,10 @@ export function PersonalAIImportCard({
             }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
-            className={`border-3 border-black p-4 transition-colors ${
+            className={`border-3 border-black p-4 transition-colors dark:border-[#4D517A] ${
               isDragging
-                ? "bg-[#FFEB3B] shadow-[6px_6px_0_#000000]"
-                : "bg-[#FFFBEB] shadow-[4px_4px_0_#000000]"
+                ? "bg-[#FFEB3B] text-black shadow-[6px_6px_0_#000000]"
+                : "bg-[#FFFBEB] shadow-[4px_4px_0_#000000] dark:bg-[#1E2136]"
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -350,7 +350,7 @@ export function PersonalAIImportCard({
             </div>
 
             {fileName && (
-              <div className="mt-2.5 flex items-center justify-between border-2 border-black bg-white px-2.5 py-1.5 text-xs font-bold">
+              <div className="mt-2.5 flex items-center justify-between border-2 border-black bg-white px-2.5 py-1.5 text-xs font-bold text-black dark:border-[#4D517A] dark:bg-[#151726] dark:text-[#F5F5FF]">
                 <span className="flex items-center gap-1.5 truncate">
                   <FileText className="h-3.5 w-3.5 shrink-0" />
                   Loaded: {fileName}
@@ -401,7 +401,7 @@ export function PersonalAIImportCard({
         {/* Parsed Interests + Circles You Can Enter */}
         <div className="flex flex-col justify-between space-y-4 lg:col-span-6">
           <div className="space-y-4">
-            <div className="border-3 border-black bg-[#FFFBEB] p-4 shadow-[4px_4px_0_#000000]">
+            <div className="border-3 border-black bg-[#FFFBEB] p-4 shadow-[4px_4px_0_#000000] dark:border-[#4D517A] dark:bg-[#1E2136]">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider">
                   Extracted Interests ({interests.length} / 12)
@@ -414,7 +414,7 @@ export function PersonalAIImportCard({
               </div>
 
               {interests.length === 0 ? (
-                <p className="mt-2.5 text-xs text-neutral-700">
+                <p className="mt-2.5 text-xs text-neutral-700 dark:text-[#B8BAD4]">
                   No interests set yet. Paste or upload your <code>me.md</code>{" "}
                   / JSON on the left, or add tags below.
                 </p>
@@ -423,7 +423,7 @@ export function PersonalAIImportCard({
                   {interests.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1.5 border-2 border-black bg-[#FFEB3B] px-2.5 py-1 text-xs font-bold shadow-[2px_2px_0_#000000]"
+                      className="inline-flex items-center gap-1.5 border-2 border-black bg-[#FFEB3B] px-2.5 py-1 text-xs font-bold text-black shadow-[2px_2px_0_#000000]"
                     >
                       #{tag}
                       <button
@@ -464,7 +464,7 @@ export function PersonalAIImportCard({
               </div>
 
               {parsedAI?.headline && (
-                <div className="mt-3 border-t-2 border-black pt-2.5 text-xs">
+                <div className="mt-3 border-t-2 border-black pt-2.5 text-xs dark:border-[#4D517A]">
                   <span className="font-bold">AI Headline:</span>{" "}
                   {parsedAI.headline}
                 </div>
@@ -473,7 +473,7 @@ export function PersonalAIImportCard({
 
             {/* Circles You Can Enter Counter */}
             {mode === "dashboard" || isSignedIn ? (
-              <div className="border-3 border-black bg-[#2196F3] p-4 shadow-[4px_4px_0_#000000]">
+              <div className="border-3 border-black bg-[#2196F3] p-4 text-black shadow-[4px_4px_0_#000000]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Users className="h-5 w-5 stroke-[2.5]" />
@@ -481,14 +481,14 @@ export function PersonalAIImportCard({
                       Circles You Can Enter
                     </span>
                   </div>
-                  <span className="border-2 border-black bg-[#FFEB3B] px-3 py-1 text-lg font-bold leading-none">
+                  <span className="border-2 border-black bg-[#FFEB3B] px-3 py-1 text-lg font-bold leading-none text-black">
                     {circleStats.enterableCount} OPEN
                   </span>
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-2.5">
-                  <div className="border-2 border-black bg-white p-2.5">
-                    <span className="block text-[11px] font-bold uppercase text-neutral-700">
+                  <div className="border-2 border-black bg-white p-2.5 text-black dark:border-[#4D517A] dark:bg-[#151726] dark:text-[#F5F5FF]">
+                    <span className="block text-[11px] font-bold uppercase text-neutral-700 dark:text-[#B8BAD4]">
                       Interest Matches
                     </span>
                     <span className="text-2xl font-bold">
@@ -498,8 +498,8 @@ export function PersonalAIImportCard({
                       circle{circleStats.matchedCount === 1 ? "" : "s"}
                     </span>
                   </div>
-                  <div className="border-2 border-black bg-white p-2.5">
-                    <span className="block text-[11px] font-bold uppercase text-neutral-700">
+                  <div className="border-2 border-black bg-white p-2.5 text-black dark:border-[#4D517A] dark:bg-[#151726] dark:text-[#F5F5FF]">
+                    <span className="block text-[11px] font-bold uppercase text-neutral-700 dark:text-[#B8BAD4]">
                       Already Joined
                     </span>
                     <span className="text-2xl font-bold">
@@ -520,17 +520,17 @@ export function PersonalAIImportCard({
                       <Link
                         key={g.id}
                         href={`/groups/${g.id}`}
-                        className="flex items-center justify-between border-2 border-black bg-white px-3 py-2 text-xs font-bold hover:bg-[#FFEB3B]"
+                        className="flex items-center justify-between border-2 border-black bg-white px-3 py-2 text-xs font-bold text-black hover:bg-[#FFEB3B] dark:border-[#4D517A] dark:bg-[#151726] dark:text-[#F5F5FF] dark:hover:bg-[#FFEB3B] dark:hover:text-black"
                       >
                         <span className="truncate">{g.name}</span>
-                        <span className="ml-2 shrink-0 border border-black bg-[#4CAF50] px-1.5 py-0.5 text-[11px]">
+                        <span className="ml-2 shrink-0 border border-black bg-[#4CAF50] px-1.5 py-0.5 text-[11px] text-black">
                           {g.liveScore}% MATCH
                         </span>
                       </Link>
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-3 border-2 border-black bg-white p-2.5 text-xs font-medium">
+                  <p className="mt-3 border-2 border-black bg-white p-2.5 text-xs font-medium text-black dark:border-[#4D517A] dark:bg-[#151726] dark:text-[#F5F5FF]">
                     {circleStats.enterableCount > 0
                       ? `No exact interest overlap yet, but ${circleStats.enterableCount} open circle${circleStats.enterableCount === 1 ? " is" : "s are"} available to enter in Discover.`
                       : "All existing circles are joined or none are open yet — create a new circle below!"}
@@ -538,7 +538,7 @@ export function PersonalAIImportCard({
                 )}
               </div>
             ) : (
-              <div className="border-3 border-black bg-[#FF9800] p-4 shadow-[4px_4px_0_#000000]">
+              <div className="border-3 border-black bg-[#FF9800] p-4 text-black shadow-[4px_4px_0_#000000]">
                 <p className="text-sm font-bold">
                   See exactly how many circles you can enter right after login
                 </p>

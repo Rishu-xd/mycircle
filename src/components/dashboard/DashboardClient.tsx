@@ -62,7 +62,7 @@ export function DashboardClient({
 
   return (
     <div className="space-y-8">
-      <section className="nb-card bg-[#FFEB3B] p-6 sm:p-8">
+      <section className="nb-card bg-[#FFEB3B] p-6 text-black sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div>
             <span className="nb-badge bg-white text-black">
@@ -83,7 +83,7 @@ export function DashboardClient({
                 {profile.interests.map((tag) => (
                   <span
                     key={tag}
-                    className="border-2 border-black bg-white px-2.5 py-1 text-xs font-bold shadow-[2px_2px_0_#000000]"
+                    className="border-2 border-black bg-white px-2.5 py-1 text-xs font-bold text-black shadow-[2px_2px_0_#000000]"
                   >
                     #{tag}
                   </span>
@@ -129,7 +129,7 @@ export function DashboardClient({
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="nb-card bg-white p-5">
+        <div className="nb-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider">
               Joined Circles
@@ -139,7 +139,7 @@ export function DashboardClient({
           <p className="mt-2 text-4xl font-bold">{myGroups.length}</p>
         </div>
 
-        <div className="nb-card bg-[#2196F3] p-5">
+        <div className="nb-card bg-[#2196F3] p-5 text-black">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider">
               Circles You Can Enter
@@ -149,7 +149,7 @@ export function DashboardClient({
           <p className="mt-2 text-4xl font-bold">{recommendedGroups.length}</p>
         </div>
 
-        <div className="nb-card bg-[#4CAF50] p-5">
+        <div className="nb-card bg-[#4CAF50] p-5 text-black">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider">
               Interest Matches
@@ -159,7 +159,7 @@ export function DashboardClient({
           <p className="mt-2 text-4xl font-bold">{interestMatchedCount}</p>
         </div>
 
-        <div className="nb-card bg-[#FF9800] p-5">
+        <div className="nb-card bg-[#FF9800] p-5 text-black">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider">
               Profile Interests
@@ -195,7 +195,7 @@ export function DashboardClient({
         </div>
 
         {myGroups.length === 0 ? (
-          <div className="nb-card bg-white p-8 text-center">
+          <div className="nb-card p-8 text-center">
             <h3 className="text-xl font-bold">
               You haven&apos;t joined a circle yet
             </h3>
@@ -248,7 +248,7 @@ export function DashboardClient({
         </div>
 
         {recommendedGroups.length === 0 ? (
-          <div className="nb-card bg-white p-6">
+          <div className="nb-card p-6">
             <p className="text-sm font-medium">
               No additional open circles right now. Start a new circle for your
               niche!

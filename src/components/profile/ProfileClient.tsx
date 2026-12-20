@@ -117,7 +117,7 @@ export function ProfileClient({ initialProfile }: { initialProfile: Profile }) {
 
   return (
     <div className="space-y-6">
-      <div className="nb-card bg-[#FF9800] p-6">
+      <div className="nb-card bg-[#FF9800] p-6 text-black">
         <span className="nb-badge bg-white text-black">IDENTITY & MATCHING</span>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
           Your Profile & AI Circle Card
@@ -145,7 +145,7 @@ export function ProfileClient({ initialProfile }: { initialProfile: Profile }) {
       )}
 
       <form onSubmit={handleSave} className="grid gap-6 lg:grid-cols-12">
-        <div className="nb-card space-y-5 bg-white p-6 lg:col-span-7">
+        <div className="nb-card space-y-5 p-6 lg:col-span-7">
           <h2 className="text-2xl font-bold">Core Profile & Interests</h2>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -215,8 +215,8 @@ export function ProfileClient({ initialProfile }: { initialProfile: Profile }) {
                     onClick={() => toggleInterest(tag)}
                     className={`border-2 border-black px-2.5 py-1 text-xs font-bold ${
                       selected
-                        ? "bg-[#FFEB3B] shadow-[2px_2px_0_#000000]"
-                        : "bg-[#FFFBEB] hover:bg-white"
+                        ? "bg-[#FFEB3B] text-black shadow-[2px_2px_0_#000000]"
+                        : "bg-[#FFFBEB] text-black hover:bg-white dark:border-[#4D517A] dark:bg-[#1E2136] dark:text-[#F5F5FF] dark:hover:bg-[#2A2E4A]"
                     }`}
                   >
                     {selected ? "✓ " : "+ "}
@@ -252,7 +252,7 @@ export function ProfileClient({ initialProfile }: { initialProfile: Profile }) {
           </div>
         </div>
 
-        <div className="nb-card flex flex-col justify-between space-y-5 bg-[#FFFBEB] p-6 lg:col-span-5">
+        <div className="nb-card-paper flex flex-col justify-between space-y-5 p-6 lg:col-span-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">

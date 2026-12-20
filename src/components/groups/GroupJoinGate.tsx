@@ -43,7 +43,7 @@ export function GroupJoinGate({
 
   return (
     <div className="mx-auto max-w-2xl py-8">
-      <div className="nb-card bg-white p-7">
+      <div className="nb-card p-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="nb-badge bg-[#FFEB3B] text-black">
             {group.category}
@@ -55,7 +55,7 @@ export function GroupJoinGate({
         </div>
 
         <h1 className="mt-4 text-3xl font-bold">{group.name}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+        <p className="mt-2 text-sm leading-relaxed text-neutral-800 dark:text-[#C5C7E0]">
           {group.description ||
             "Join this circle to unlock real-time chat and member presence."}
         </p>
@@ -65,7 +65,7 @@ export function GroupJoinGate({
             {group.interests.map((tag) => (
               <span
                 key={tag}
-                className="border-2 border-black bg-[#FFFBEB] px-2.5 py-1 text-xs font-bold"
+                className="border-2 border-black bg-[#FFFBEB] px-2.5 py-1 text-xs font-bold text-black dark:border-[#4D517A] dark:bg-[#1E2136] dark:text-[#E7E8FA]"
               >
                 #{tag}
               </span>
@@ -73,11 +73,11 @@ export function GroupJoinGate({
           </div>
         )}
 
-        <div className="mt-6 border-3 border-black bg-[#FFFBEB] p-4">
+        <div className="mt-6 border-3 border-black bg-[#FFFBEB] p-4 dark:border-[#4D517A] dark:bg-[#1E2136]">
           <p className="text-sm font-bold">
             Members-Only Stream Channel
           </p>
-          <p className="mt-1 text-xs text-neutral-700">
+          <p className="mt-1 text-xs text-neutral-700 dark:text-[#B8BAD4]">
             Conversations and member presence are restricted to verified
             circle members.
           </p>

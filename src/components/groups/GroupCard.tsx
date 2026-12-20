@@ -81,7 +81,7 @@ export function GroupCard({
           {group.name}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-800">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-800 dark:text-[#C5C7E0]">
           {group.description || "A focused space to chat and collaborate."}
         </p>
 
@@ -93,7 +93,9 @@ export function GroupCard({
                 <span
                   key={tag}
                   className={`border-2 border-black px-2 py-0.5 text-xs font-bold ${
-                    isShared ? "bg-[#FFEB3B]" : "bg-[#FFFBEB]"
+                    isShared
+                      ? "bg-[#FFEB3B] text-black"
+                      : "bg-[#FFFBEB] text-black dark:border-[#4D517A] dark:bg-[#1E2136] dark:text-[#E7E8FA]"
                   }`}
                 >
                   #{tag}
@@ -104,7 +106,7 @@ export function GroupCard({
         )}
       </div>
 
-      <div className="mt-5 border-t-3 border-black pt-4">
+      <div className="mt-5 border-t-3 border-black pt-4 dark:border-[#3F4368]">
         {error && (
           <p className="mb-3 border-2 border-black bg-[#FF5252] px-2.5 py-1.5 text-xs font-bold">
             {error}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Lock } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 
 function LoginForm() {
   const router = useRouter();
@@ -43,8 +44,8 @@ function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-md border-4 border-black bg-white p-7 shadow-[8px_8px_0_#000000]">
-      <div className="inline-flex items-center gap-2 border-2 border-black bg-[#FFEB3B] px-2.5 py-1 text-xs font-bold uppercase">
+    <div className="nb-card w-full max-w-md p-7">
+      <div className="inline-flex items-center gap-2 border-2 border-black bg-[#FFEB3B] px-2.5 py-1 text-xs font-bold uppercase text-black">
         <Lock className="h-3.5 w-3.5" />
         Member Login
       </div>
@@ -106,7 +107,7 @@ function LoginForm() {
         </button>
       </form>
 
-      <div className="mt-6 border-t-3 border-black pt-4 text-sm">
+      <div className="mt-6 border-t-3 border-black pt-4 text-sm dark:border-[#3F4368]">
         New to MyCircle?{" "}
         <Link href="/signup" className="font-bold underline decoration-2">
           Create an account
@@ -118,16 +119,19 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFBEB] px-4 py-10">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#FFFBEB] px-4 py-10 dark:bg-[#0B0C14]">
+      <div className="fixed right-4 top-4 z-30">
+        <ThemeSwitcher />
+      </div>
       <Link
         href="/"
-        className="mb-6 border-3 border-black bg-[#FFEB3B] px-4 py-1.5 text-lg font-bold shadow-[4px_4px_0_#000000]"
+        className="mb-6 border-3 border-black bg-[#FFEB3B] px-4 py-1.5 text-lg font-bold text-black shadow-[4px_4px_0_#000000]"
       >
         MYCIRCLE
       </Link>
       <Suspense
         fallback={
-          <div className="w-full max-w-md border-4 border-black bg-white p-7 shadow-[8px_8px_0_#000000]">
+          <div className="nb-card w-full max-w-md p-7">
             Loading login...
           </div>
         }
