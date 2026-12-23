@@ -93,6 +93,16 @@ export async function ensureGroupStreamChannel(params: {
     },
   });
 
+  // getOrCreate only applies `members` when the channel is first created.
+  // Existing channels need an explicit update or newly approved members will
+  // pass our Supabase check but still be rejected by Stream ReadChannel ACLs.
+  const memberIds = memberProfiles.map((member) => member.id);
+  if (memberIds.length > 0) {
+    await channel.update({
+      add_members: memberIds.map((user_id) => ({ user_id })),
+    });
+  }
+
   return channelId;
 }
 

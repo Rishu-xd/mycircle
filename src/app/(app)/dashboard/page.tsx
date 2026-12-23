@@ -20,6 +20,9 @@ export default async function DashboardPage() {
     profile.interests
   );
 
+  const firstCircle = allGroups.find((group) => group.is_member);
+  if (firstCircle) redirect(`/groups/${firstCircle.id}`);
+
   const myGroups = allGroups.filter((g) => g.is_member);
   const recommendedGroups = allGroups
     .filter(

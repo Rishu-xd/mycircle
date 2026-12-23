@@ -71,5 +71,5 @@ export function LocalCircleMap({ groups, onSelect }: { groups: GroupCardData[]; 
     return () => { cancelled = true; };
   }, [groups]);
 
-  return <div ref={elementRef} className="h-[390px] w-full overflow-hidden rounded-3xl" aria-label="Map of local circles" />;
+  return <div ref={elementRef} className="h-[min(42vh,390px)] min-h-[220px] w-full overflow-hidden rounded-3xl sm:h-[min(46vh,440px)]" aria-label="Map of local circles" />;
 }

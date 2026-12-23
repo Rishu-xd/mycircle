@@ -467,7 +467,7 @@ export function GroupChatWorkspace({
   );
 
   return (
-    <div className="fixed inset-0 z-40 flex h-dvh w-full flex-col overflow-hidden bg-[#FFFBEB] dark:bg-[#0B0C14]">
+    <div className="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-[#FFFBEB] dark:bg-[#0B0C14]">
       {/* Top full-bleed header bar — zero outer gap above chat */}
       <header className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-black bg-[#FFFBEB] px-3 py-2 sm:px-4 dark:border-[#3F4368] dark:bg-[#121322]">
         <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
