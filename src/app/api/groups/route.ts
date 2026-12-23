@@ -58,6 +58,10 @@ export async function POST(request: Request) {
       interests?: string[];
       is_private?: boolean;
       max_members?: number;
+      requires_approval?: boolean;
+      location_name?: string;
+      latitude?: number | null;
+      longitude?: number | null;
     };
 
     const name = (body.name ?? "").trim();
@@ -80,6 +84,10 @@ export async function POST(request: Request) {
         ).slice(0, 10)
       : [];
     const isPrivate = Boolean(body.is_private);
+    const requiresApproval = body.requires_approval !== false;
+    const locationName = (body.location_name ?? "").trim().slice(0, 120) || null;
+    const latitude = typeof body.latitude === "number" && Number.isFinite(body.latitude) ? Math.max(-90, Math.min(90, body.latitude)) : null;
+    const longitude = typeof body.longitude === "number" && Number.isFinite(body.longitude) ? Math.max(-180, Math.min(180, body.longitude)) : null;
     const maxMembers = Math.min(
       500,
       Math.max(2, Number(body.max_members) || 25)
@@ -99,6 +107,10 @@ export async function POST(request: Request) {
         category,
         interests,
         is_private: isPrivate,
+        requires_approval: requiresApproval,
+        location_name: locationName,
+        latitude,
+        longitude,
         max_members: maxMembers,
         created_by: user.id,
         stream_channel_id: streamChannelId,

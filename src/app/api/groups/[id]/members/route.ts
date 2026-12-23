@@ -9,6 +9,18 @@ import {
 } from "@/lib/stream/server";
 import type { Group, Profile } from "@/lib/types";
 
+export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+  const { id: groupId } = await context.params;
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const { data: group } = await supabase.from("groups").select("created_by").eq("id", groupId).maybeSingle();
+  if (!group || group.created_by !== user.id) return NextResponse.json({ error: "Owner access required." }, { status: 403 });
+  const { data, error } = await supabase.from("group_join_requests").select("id, user_id, created_at, profile:profiles(display_name, username, avatar_url)").eq("group_id", groupId).eq("status", "pending").order("created_at", { ascending: true });
+  if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  return NextResponse.json({ requests: data ?? [] });
+}
+
 export async function POST(
   request: Request,
   context: { params: Promise<{ id: string }> }
@@ -138,5 +150,31 @@ export async function POST(
       },
       { status: 500 }
     );
+  }
+}
+
+export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+  try {
+    const { id: groupId } = await context.params;
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { data: group } = await supabase.from("groups").select("*").eq("id", groupId).maybeSingle();
+    if (!group || group.created_by !== user.id) return NextResponse.json({ error: "Only the owner can review requests." }, { status: 403 });
+    const body = await request.json() as { request_id?: string; decision?: "approve" | "reject" };
+    if (!body.request_id || !["approve", "reject"].includes(body.decision ?? "")) return NextResponse.json({ error: "Invalid review." }, { status: 400 });
+    const { data: joinRequest, error } = await supabase.from("group_join_requests").select("*").eq("id", body.request_id).eq("group_id", groupId).eq("status", "pending").maybeSingle();
+    if (error || !joinRequest) return NextResponse.json({ error: error?.message ?? "Request is no longer pending." }, { status: 404 });
+    if (body.decision === "approve") {
+      const { count } = await supabase.from("group_members").select("*", { count: "exact", head: true }).eq("group_id", groupId);
+      if ((count ?? 0) >= group.max_members) return NextResponse.json({ error: "Circle capacity reached." }, { status: 409 });
+      const { error: memberError } = await supabase.from("group_members").insert({ group_id: groupId, user_id: joinRequest.user_id, role: "member" });
+      if (memberError && memberError.code !== "23505") return NextResponse.json({ error: memberError.message }, { status: 400 });
+    }
+    const { error: reviewError } = await supabase.from("group_join_requests").update({ status: body.decision === "approve" ? "approved" : "rejected", reviewed_at: new Date().toISOString() }).eq("id", joinRequest.id);
+    if (reviewError) return NextResponse.json({ error: reviewError.message }, { status: 400 });
+    return NextResponse.json({ reviewed: true });
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Could not review request." }, { status: 500 });
   }
 }

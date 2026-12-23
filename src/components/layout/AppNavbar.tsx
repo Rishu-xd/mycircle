@@ -50,12 +50,12 @@ export function AppNavbar({ profile }: { profile: Profile }) {
         : { label: "OFFLINE", bg: "bg-[#FF5252]", dot: "bg-black" };
 
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-black bg-[#FFFBEB] dark:border-[#3F4368] dark:bg-[#121322]">
+    <header className="sticky top-0 z-40 border-b border-white/5 bg-[#1d1e2b]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-6">
           <Link
             href="/dashboard"
-            className="flex items-center gap-2.5 border-3 border-black bg-[#FFEB3B] px-3 py-1.5 font-bold tracking-tight text-black shadow-[4px_4px_0_#000000] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="flex items-center gap-2.5 rounded-xl bg-[#a99cff] px-3 py-2 font-bold tracking-tight text-[#242439] transition-transform hover:-translate-y-0.5"
           >
             <span className="inline-block h-3.5 w-3.5 border-2 border-black bg-[#2196F3]" />
             <span className="text-lg leading-none">MYCIRCLE</span>
@@ -72,8 +72,8 @@ export function AppNavbar({ profile }: { profile: Profile }) {
                   href={item.href}
                   className={`nb-btn px-3.5 py-2 text-sm ${
                     active
-                      ? "border-black bg-[#2196F3] text-black shadow-[4px_4px_0_#000000]"
-                      : "bg-white text-black shadow-[3px_3px_0_#000000] hover:bg-[#FFEB3B] dark:border-[#4D517A] dark:bg-[#1A1C2E] dark:text-[#F5F5FF] dark:hover:bg-[#FFEB3B] dark:hover:text-black"
+                      ? "border-transparent bg-white/10 text-white"
+                      : "border-transparent text-white/55 hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   <Icon className="h-4 w-4 stroke-[2.5]" />
@@ -95,7 +95,7 @@ export function AppNavbar({ profile }: { profile: Profile }) {
 
           <Link
             href="/profile"
-            className="border-3 border-black bg-white px-3 py-1.5 text-sm font-bold text-black shadow-[3px_3px_0_#000000] hover:bg-[#FFEB3B] dark:border-[#4D517A] dark:bg-[#1A1C2E] dark:text-[#F5F5FF] dark:hover:bg-[#FFEB3B] dark:hover:text-black"
+            className="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-bold text-white hover:bg-white/10"
           >
             {profile.display_name}
           </Link>

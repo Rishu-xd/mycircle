@@ -38,11 +38,11 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFBEB] text-black dark:bg-[#0B0C14] dark:text-[#F5F5FF]">
-      <header className="border-b-4 border-black bg-[#FFEB3B] text-black dark:border-[#3F4368] dark:bg-[#121322] dark:text-[#F5F5FF]">
+    <div className="min-h-screen overflow-hidden bg-[#171824] text-[#f6f5ff]">
+      <header className="border-b border-white/5 bg-[#1d1e2b] text-[#f6f5ff]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5 border-3 border-black bg-white px-3.5 py-1.5 font-bold text-black shadow-[4px_4px_0_#000000] dark:bg-[#FFEB3B]">
-            <span className="inline-block h-3.5 w-3.5 border-2 border-black bg-[#FF5252]" />
+          <div className="flex items-center gap-2.5 rounded-xl bg-[#a99cff] px-3.5 py-2 font-bold text-[#242439]">
+            <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#c0f477]" />
             <span className="text-xl tracking-tight">MYCIRCLE</span>
           </div>
 
@@ -50,7 +50,7 @@ export default async function HomePage() {
             {isSignedIn ? (
               <Link
                 href="/dashboard"
-                className="nb-btn nb-btn-primary px-4 py-2 text-sm"
+              className="rounded-xl bg-[#c0f477] px-4 py-2 text-sm font-bold text-[#242439]"
               >
                 Open Dashboard
                 <ArrowRight className="h-4 w-4" />
@@ -59,13 +59,13 @@ export default async function HomePage() {
               <>
                 <Link
                   href="/login"
-                  className="nb-btn nb-btn-surface px-4 py-2 text-sm"
+                className="rounded-xl bg-white/5 px-4 py-2 text-sm font-bold text-white"
                 >
                   Login
                 </Link>
                 <Link
                   href="/signup"
-                  className="nb-btn nb-btn-blue px-4 py-2 text-sm"
+                className="rounded-xl bg-[#a99cff] px-4 py-2 text-sm font-bold text-[#242439]"
                 >
                   Join Free
                 </Link>
@@ -94,7 +94,7 @@ export default async function HomePage() {
           </div>
         )}
 
-        <section className="grid items-start gap-8 lg:grid-cols-12">
+        <section className="relative grid items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="inline-block border-3 border-black bg-[#FF9800] px-3 py-1 text-xs font-bold uppercase tracking-wider text-black shadow-[3px_3px_0_#000000]">
               Interest-Matched Group Chat

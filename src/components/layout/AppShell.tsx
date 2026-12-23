@@ -45,8 +45,8 @@ export function AppShell({
         <div
           className={
             isFullScreenChat
-              ? "h-dvh w-full overflow-hidden bg-[#FFFBEB] text-black dark:bg-[#0B0C14] dark:text-[#F5F5FF]"
-              : "flex min-h-screen flex-col bg-[#FFFBEB] text-black dark:bg-[#0B0C14] dark:text-[#F5F5FF]"
+              ? "h-dvh w-full overflow-hidden bg-[#171824] text-[#f6f5ff]"
+              : "flex min-h-screen flex-col bg-[#171824] text-[#f6f5ff]"
           }
         >
           {!isFullScreenChat && <AppNavbar profile={profile} />}
@@ -54,7 +54,7 @@ export function AppShell({
             className={
               isFullScreenChat
                 ? "h-full w-full"
-                : "mx-auto w-full max-w-7xl flex-1 px-4 py-4 sm:px-6"
+                : "mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8"
             }
           >
             {children}

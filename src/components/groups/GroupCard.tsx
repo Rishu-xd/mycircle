@@ -25,6 +25,7 @@ export function GroupCard({
   const router = useRouter();
   const [joining, setJoining] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [requestPending, setRequestPending] = useState(false);
 
   const badgeColor = CATEGORY_COLORS[group.category] ?? "bg-[#FFEB3B]";
   const isFull = group.member_count >= group.max_members;
@@ -38,14 +39,19 @@ export function GroupCard({
       });
       const payload = (await res.json().catch(() => ({}))) as {
         error?: string;
+        requested?: boolean;
       };
       if (!res.ok) {
         setError(payload.error || "Could not join circle.");
         return;
       }
       onJoined?.();
-      router.push(`/groups/${group.id}`);
-      router.refresh();
+      if (payload.requested) {
+        setRequestPending(true);
+      } else {
+        router.push(`/groups/${group.id}`);
+        router.refresh();
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not join circle.");
     } finally {
@@ -138,6 +144,8 @@ export function GroupCard({
               <Lock className="h-3.5 w-3.5" />
               View Details
             </Link>
+          ) : requestPending ? (
+            <span className="rounded-full bg-[#c0f477]/15 px-3 py-2 text-xs font-bold text-[#c0f477]">Request sent</span>
           ) : (
             <button
               type="button"
@@ -145,7 +153,7 @@ export function GroupCard({
               disabled={joining || isFull}
               className="nb-btn nb-btn-blue px-4 py-2 text-xs"
             >
-              {joining ? "Joining..." : isFull ? "Full" : "Join Circle"}
+              {joining ? "Sending..." : isFull ? "Full" : group.requires_approval ? "Request to Join" : "Join Circle"}
               {!joining && !isFull && <ArrowRight className="h-3.5 w-3.5" />}
             </button>
           )}

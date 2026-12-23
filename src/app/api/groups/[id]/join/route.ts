@@ -50,6 +50,19 @@ export async function POST(
 
     const profile = await ensureUserProfile(supabase, user);
 
+    if (!existingMembership && group.created_by !== user.id && group.requires_approval) {
+      const { data: prior } = await supabase.from("group_join_requests").select("status").eq("group_id", groupId).eq("user_id", user.id).maybeSingle();
+      if (prior?.status === "approved") {
+        // Continue through membership insertion for previously approved requests.
+      } else if (prior?.status === "pending") {
+        return NextResponse.json({ requested: true, pending: true, group_id: groupId });
+      } else {
+        const { error: requestError } = await supabase.from("group_join_requests").upsert({ group_id: groupId, user_id: user.id, status: "pending", reviewed_at: null }, { onConflict: "group_id,user_id" });
+        if (requestError) return NextResponse.json({ error: requestError.message }, { status: 400 });
+        return NextResponse.json({ requested: true, pending: true, group_id: groupId });
+      }
+    }
+
     if (!existingMembership) {
       if ((group as Group).is_private && group.created_by !== user.id) {
         return NextResponse.json(

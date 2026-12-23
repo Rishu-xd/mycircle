@@ -25,6 +25,10 @@ export interface Group {
   category: string;
   interests: string[];
   is_private: boolean;
+  requires_approval?: boolean;
+  location_name?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   max_members: number;
   created_by: string;
   stream_channel_id: string | null;

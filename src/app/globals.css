@@ -2,6 +2,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+.circle-map-marker { background: transparent; border: 0; }
+.circle-map-marker span { display: grid; width: 38px; height: 38px; place-items: center; border: 3px solid #fff; border-radius: 14px 14px 14px 4px; background: var(--pin); color: #222438; box-shadow: 0 5px 14px #1b1d2a55; transform: rotate(-45deg); transition: transform 180ms ease; }
+.circle-map-marker span b { font-size: 15px; transform: rotate(45deg); }
+.circle-map-marker:hover span { transform: rotate(-45deg) scale(1.12); }
+.leaflet-container { font-family: var(--font-space-grotesk), sans-serif; }
+.leaflet-control-attribution { font-size: 9px !important; }
+
 :root {
   --nb-yellow: #FFEB3B;
   --nb-red: #FF5252;

@@ -22,6 +22,10 @@ export function CreateGroupModal({
   const [customTag, setCustomTag] = useState("");
   const [maxMembers, setMaxMembers] = useState(25);
   const [isPrivate, setIsPrivate] = useState(false);
+  const [requiresApproval, setRequiresApproval] = useState(true);
+  const [locationName, setLocationName] = useState("");
+  const [coordinates, setCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [locationError, setLocationError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -68,6 +72,10 @@ export function CreateGroupModal({
           category,
           interests,
           is_private: isPrivate,
+          requires_approval: requiresApproval,
+          location_name: locationName,
+          latitude: coordinates?.latitude ?? null,
+          longitude: coordinates?.longitude ?? null,
           max_members: maxMembers,
         }),
       });
@@ -274,6 +282,19 @@ export function CreateGroupModal({
                 remains locked to members.
               </span>
             </div>
+          </label>
+
+          <label className="block text-sm font-bold">Neighborhood or city
+            <input value={locationName} onChange={(e) => setLocationName(e.target.value)} placeholder="e.g. Mission District, San Francisco" className="nb-input mt-1 w-full px-3 py-2 font-normal" />
+          </label>
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <button type="button" onClick={() => { setLocationError(""); if (!navigator.geolocation) { setLocationError("Location is not available in this browser."); return; } navigator.geolocation.getCurrentPosition((position) => setCoordinates({ latitude: position.coords.latitude, longitude: position.coords.longitude }), () => setLocationError("Could not read your location. You can still add a neighborhood name."), { enableHighAccuracy: false, timeout: 8000 }); }} className="rounded-xl border border-black/15 px-3 py-2 font-bold hover:bg-[#FFEB3B]">{coordinates ? "✓ Map pin added" : "Add my map pin"}</button>
+            <span className="text-neutral-500">The pin is visible on local discovery for this circle.</span>
+            {locationError && <span role="alert" className="text-[#d43d55]">{locationError}</span>}
+          </div>
+          <label className="flex cursor-pointer items-center gap-3 border-3 border-black bg-[#FFEB3B] p-3 text-black shadow-[3px_3px_0_#000000]">
+            <input type="checkbox" checked={requiresApproval} onChange={(e) => setRequiresApproval(e.target.checked)} className="h-4 w-4" />
+            <span className="text-sm font-bold">Owner approves every new member</span>
           </label>
 
           <div className="flex justify-end gap-3 border-t-3 border-black pt-4 dark:border-[#3F4368]">
