@@ -8,6 +8,7 @@ import { CopyPromptButton } from "@/components/interests/CopyPromptButton";
 import { PersonalAIImportCard } from "@/components/interests/PersonalAIImportCard";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 import type { GroupCardData } from "@/lib/types";
+import { CircleLogo } from "@/components/brand/CircleLogo";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export default async function HomePage() {
       <header className="border-b border-white/5 bg-[#1d1e2b] text-[#f6f5ff]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2.5 rounded-xl bg-[#a99cff] px-3.5 py-2 font-bold text-[#242439]">
-            <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#c0f477]" />
+            <CircleLogo className="h-6 w-6" />
             <span className="text-xl tracking-tight">MYCIRCLE</span>
           </div>
 
@@ -77,6 +78,23 @@ export default async function HomePage() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "MyCircle",
+              url: process.env.NEXT_PUBLIC_SITE_URL || "https://mycircle.app",
+              description: "Discover local circles built around the things you love and meet your people nearby.",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: `${process.env.NEXT_PUBLIC_SITE_URL || "https://mycircle.app"}/discover?q={search_term_string}`,
+                "query-input": "required name=search_term_string",
+              },
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         {!supabaseEnv.isConfigured && (
           <div className="mb-10 border-4 border-black bg-[#FF5252] p-5 text-black shadow-[6px_6px_0_#000000]">
             <h2 className="text-xl font-bold">

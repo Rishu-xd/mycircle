@@ -15,6 +15,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useStreamConnection } from "@/components/providers/StreamChatProvider";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 import type { Profile } from "@/lib/types";
+import { CircleLogo } from "@/components/brand/CircleLogo";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -57,7 +58,7 @@ export function AppNavbar({ profile }: { profile: Profile }) {
             href="/dashboard"
             className="flex items-center gap-2.5 rounded-xl bg-[#a99cff] px-3 py-2 font-bold tracking-tight text-[#242439] transition-transform hover:-translate-y-0.5"
           >
-            <span className="inline-block h-3.5 w-3.5 border-2 border-black bg-[#2196F3]" />
+            <CircleLogo className="h-6 w-6" />
             <span className="text-lg leading-none">MYCIRCLE</span>
           </Link>
 

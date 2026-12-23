@@ -18,9 +18,34 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MyCircle — Real-Time Interest Circles",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://mycircle.app"),
+  applicationName: "MyCircle",
+  title: {
+    default: "MyCircle — Find your people, right around the corner",
+    template: "%s | MyCircle",
+  },
   description:
-    "Find your circle, match by interests, and chat in real time with Neubrutalist clarity.",
+    "Meet your local people, find interest-based circles near you, and build real friendships. Discover neighborhood communities and join the conversation on MyCircle.",
+  keywords: [
+    "local communities", "meet people nearby", "interest groups near me", "neighborhood community", "local social groups", "community chat", "find your people", "MyCircle",
+  ],
+  category: "community",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "MyCircle",
+    title: "Find your people, right around the corner | MyCircle",
+    description: "Discover local circles built around the things you love. Find your people and make your neighborhood feel smaller.",
+    url: "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "MyCircle — Find your people, right around the corner" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Find your people, right around the corner | MyCircle",
+    description: "Discover local circles built around the things you love.",
+    images: ["/opengraph-image"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
 const THEME_INIT_SCRIPT = `
