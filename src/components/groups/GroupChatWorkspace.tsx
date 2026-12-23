@@ -1,40 +1,30 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Channel as StreamChannel } from "stream-chat";
 import {
   Channel,
   MessageComposer,
   MessageList,
-  TypingIndicatorHeader,
   WithComponents,
 } from "stream-chat-react";
 import {
   AlertTriangle,
-  ArrowLeft,
-  Compass,
   Crown,
-  LayoutDashboard,
   Lock,
   LogOut,
-  Mail,
   MessageSquarePlus,
-  Minus,
   PanelRightClose,
   PanelRightOpen,
   RefreshCw,
-  Square,
   Trash2,
-  UserCircle2,
   UserPlus,
   Users,
   X,
 } from "lucide-react";
 import { useStreamConnection } from "@/components/providers/StreamChatProvider";
 import { useFullScreenChat } from "@/components/layout/AppShell";
-import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 import {
   Y2KAvatarBox,
   Y2KChatMetaContext,
@@ -49,12 +39,11 @@ function EmptyConversationState() {
       <div className="rounded-[14px] border-3 border-black bg-[#FCE4F4] p-4 shadow-[4px_4px_0_#000000]">
         <MessageSquarePlus className="h-8 w-8 stroke-[2.5] text-[#C81978]" />
       </div>
-      <h3 className="y2k-mono mt-4 text-base font-bold uppercase tracking-tight dark:text-[#F5F5FF]">
-        &gt; message.exe ready!
+      <h3 className="mt-4 text-base font-semibold tracking-tight dark:text-[#F5F5FF]">
+        No messages yet
       </h3>
       <p className="y2k-mono mt-1.5 max-w-sm text-xs leading-relaxed text-neutral-700 dark:text-[#A9ACD0]">
-        No messages in this room yet. Say hey, drop an icebreaker, or kick off
-        the cozy chat below.
+        Start the conversation with a hello or a question for the circle.
       </p>
     </div>
   );
@@ -92,7 +81,6 @@ export function GroupChatWorkspace({
   const [mobileMembersOpen, setMobileMembersOpen] = useState(false);
 
   // Retro window chrome & sidebar controls
-  const [statusStripHidden, setStatusStripHidden] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const [inviteIdentifier, setInviteIdentifier] = useState("");
@@ -468,69 +456,25 @@ export function GroupChatWorkspace({
 
   return (
     <div className="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-[#FFFBEB] dark:bg-[#0B0C14]">
-      {/* Top full-bleed header bar — zero outer gap above chat */}
-      <header className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-black bg-[#FFFBEB] px-3 py-2 sm:px-4 dark:border-[#3F4368] dark:bg-[#121322]">
+      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#1d1e2b] px-4 py-3 text-white sm:px-5">
         <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-          <Link
-            href="/dashboard"
-            className="nb-btn nb-btn-surface shrink-0 rounded-[7px] border-2 px-2 py-1.5 text-xs shadow-[2px_2px_0_#000]"
-            aria-label="Back to dashboard"
-          >
-            <ArrowLeft className="h-3.5 w-3.5 stroke-[2.5]" />
-            <span className="hidden sm:inline">Circles</span>
-          </Link>
-
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="y2k-mono hidden shrink-0 rounded-[5px] border-2 border-black bg-[#7C4DFF] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[2px_2px_0_#000000] sm:inline-block">
-              MYCIRCLE
-            </span>
-            <h1 className="truncate text-sm font-bold sm:text-base">
-              # {group.name}
-            </h1>
-            <span className="nb-badge shrink-0 rounded-[5px] bg-[#7CE04A] px-2 py-1 text-[10px] text-black">
-              {onlineCount} ONLINE
-            </span>
-          </div>
+          <div className="flex min-w-0 items-center gap-2.5"><span className="text-xl font-light text-white/30">#</span><div className="min-w-0"><h1 className="truncate text-sm font-bold sm:text-base">{group.name}</h1><p className="truncate text-[11px] text-white/45">{group.description || `${group.category} · ${members.length} members`}</p></div><span className="hidden rounded-full bg-[#c0f477]/10 px-2.5 py-1 text-[10px] font-bold text-[#c0f477] sm:inline-flex">{onlineCount} online</span></div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
           <span
-            className={`nb-badge hidden rounded-[5px] ${statusBadge.bg} px-2 py-1 text-[10px] text-black sm:inline-flex`}
+            className={`hidden rounded-full px-2.5 py-1 text-[10px] font-bold text-black sm:inline-flex ${statusBadge.bg}`}
             title={connectionError ?? "Stream Chat connection status"}
           >
             <span className="inline-block h-1.5 w-1.5 bg-black" />
             {statusBadge.label}
           </span>
 
-          <nav className="hidden items-center gap-1.5 md:flex" aria-label="Quick navigation">
-            <Link
-              href="/dashboard"
-              className="nb-btn nb-btn-surface rounded-[7px] border-2 px-2.5 py-1 text-xs shadow-[2px_2px_0_#000]"
-            >
-              <LayoutDashboard className="h-3.5 w-3.5" />
-              Dashboard
-            </Link>
-            <Link
-              href="/discover"
-              className="nb-btn nb-btn-surface rounded-[7px] border-2 px-2.5 py-1 text-xs shadow-[2px_2px_0_#000]"
-            >
-              <Compass className="h-3.5 w-3.5" />
-              Discover
-            </Link>
-            <Link
-              href="/profile"
-              className="nb-btn nb-btn-surface rounded-[7px] border-2 px-2.5 py-1 text-xs shadow-[2px_2px_0_#000]"
-            >
-              <UserCircle2 className="h-3.5 w-3.5" />
-              Profile
-            </Link>
-          </nav>
-
           {/* Desktop sidebar toggle */}
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="nb-btn nb-btn-accent-yellow hidden rounded-[7px] border-2 px-2.5 py-1 text-xs shadow-[2px_2px_0_#000] lg:inline-flex"
+            className="hidden rounded-lg px-2.5 py-1.5 text-xs text-white/60 transition hover:bg-white/10 hover:text-white lg:inline-flex"
             title={isExpanded ? "Show members sidebar" : "Full-width chat"}
           >
             {isExpanded ? (
@@ -545,63 +489,18 @@ export function GroupChatWorkspace({
           <button
             type="button"
             onClick={() => setMobileMembersOpen(true)}
-            className="nb-btn nb-btn-accent-yellow rounded-[7px] border-2 px-2.5 py-1 text-xs shadow-[2px_2px_0_#000] lg:hidden"
+            className="rounded-lg px-2.5 py-1.5 text-xs text-white/60 transition hover:bg-white/10 hover:text-white lg:hidden"
           >
             <Users className="h-3.5 w-3.5" />
             <span>({members.length})</span>
           </button>
 
-          {/* Top-right Dark / Light mode switcher */}
-          <ThemeSwitcher />
         </div>
       </header>
 
       {/* Full-screen chat + optional docked sidebar (100% remaining viewport height) */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-white dark:bg-[#0F101D]">
-          {/* Full-width Y2K message.exe window titlebar */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-black bg-[#FF1493] px-3 py-1.5 dark:border-[#3F4368] dark:bg-[#B80D6B]">
-            <div className="flex min-w-0 items-center gap-2 text-white">
-              <Mail className="h-3.5 w-3.5 shrink-0 stroke-[2.6]" />
-              <span className="y2k-mono truncate text-xs font-bold tracking-tight">
-                message.exe
-              </span>
-              <span className="y2k-mono hidden truncate rounded-[4px] border-[1.5px] border-black bg-white px-1.5 py-[1px] text-[10px] font-bold text-black sm:inline-block dark:bg-[#181A2C] dark:text-[#F5F5FF]">
-                #{group.name}
-              </span>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setStatusStripHidden((prev) => !prev)}
-                className="y2k-win-btn"
-                title={statusStripHidden ? "Show status bar" : "Minimize status bar"}
-                aria-label={statusStripHidden ? "Show status bar" : "Minimize status bar"}
-              >
-                <Minus className="h-3 w-3 stroke-[3]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsExpanded((prev) => !prev)}
-                className="y2k-win-btn hidden lg:inline-flex"
-                title={isExpanded ? "Show members sidebar" : "Expand chat full width"}
-                aria-label={isExpanded ? "Show members sidebar" : "Expand chat full width"}
-              >
-                <Square className="h-2.5 w-2.5 stroke-[3]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => router.push("/dashboard")}
-                className="y2k-win-btn"
-                title="Close chat and return to dashboard"
-                aria-label="Close chat and return to dashboard"
-              >
-                <X className="h-3 w-3 stroke-[3]" />
-              </button>
-            </div>
-          </div>
-
           {connectionError ? (
             <div className="flex flex-1 flex-col items-center justify-center bg-white p-6 text-center dark:bg-[#0F101D]">
               <div className="rounded-[12px] border-3 border-black bg-[#FF5252] p-4 text-black shadow-[5px_5px_0_#000000]">
@@ -654,22 +553,6 @@ export function GroupChatWorkspace({
           ) : (
             <Y2KChatMetaContext.Provider value={y2kMetaValue}>
               <Channel channel={channel}>
-                {!statusStripHidden && (
-                  <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-black bg-[#FBF0FF] px-3 py-1 dark:border-[#3F4368] dark:bg-[#191730]">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="y2k-mono truncate text-[10.5px] font-bold uppercase tracking-wider text-[#5E38D6] dark:text-[#C4B5FD]">
-                        ● #{group.name} · {members.length} members
-                      </span>
-                      <span className="y2k-mono hidden rounded-[4px] border border-black bg-white px-1.5 py-[1px] text-[9.5px] font-bold uppercase text-black sm:inline-block dark:border-[#555988] dark:bg-[#111322] dark:text-[#F5F5FF]">
-                        {group.category}
-                      </span>
-                    </div>
-                    <div className="y2k-mono min-h-[14px] shrink-0 text-[10.5px] font-bold text-[#C81978] dark:text-[#FF70C0]">
-                      <TypingIndicatorHeader />
-                    </div>
-                  </div>
-                )}
-
                 <div className="relative min-h-0 flex-1 overflow-hidden bg-white dark:bg-[#0F101D]">
                   <WithComponents overrides={Y2K_STREAM_OVERRIDES}>
                     <MessageList returnAllReadData />

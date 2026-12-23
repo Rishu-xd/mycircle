@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ErrorBadge,
   MessageActions,
@@ -37,10 +38,35 @@ import {
   useMessageReminder,
   useThreadContext,
   useTranslationContext,
+  defaultMessageActionSet,
+  type MessageActionSetItem,
   type DateSeparatorProps,
 } from "stream-chat-react";
 import type { MessageUIComponentProps } from "stream-chat-react";
 import { useTheme } from "@/components/providers/ThemeProvider";
+
+const ACTION_ITEM_VARIANTS = {
+  hidden: { opacity: 0, x: 8, scale: 0.97 },
+  shown: { opacity: 1, x: 0, scale: 1 },
+};
+
+const STAGGERED_MESSAGE_ACTION_SET: MessageActionSetItem[] = defaultMessageActionSet.map((action) => {
+  if (action.placement === "dropdown") return action;
+  if (action.placement === "quick") {
+    const Action = action.Component;
+    return {
+      ...action,
+      Component: function StaggeredQuickAction() {
+        return <motion.span className="y2k-message-action-item" variants={ACTION_ITEM_VARIANTS}><Action /></motion.span>;
+      },
+    };
+  }
+  const Toggle = action.Component;
+  const StaggeredToggle = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithRef<"button">>(function StaggeredToggle(props, ref) {
+    return <motion.span className="y2k-message-action-item" variants={ACTION_ITEM_VARIANTS}><Toggle {...props} ref={ref} /></motion.span>;
+  });
+  return { ...action, Component: StaggeredToggle };
+});
 
 export interface Y2KChatMeta {
   ownerIds: Set<string>;
@@ -355,6 +381,7 @@ const BADGE_CYCLE: Array<"heart" | "star" | "cam" | "leaf" | "bolt"> = [
 ];
 
 function Y2KMessageUIInner(props: MessageUIComponentProps) {
+  const shouldReduceMotion = useReducedMotion();
   const messageContext = useMessageContext();
   const {
     highlighted,
@@ -370,6 +397,7 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
   const { ownerIds, currentUserId } = useContext(Y2KChatMetaContext);
   const { theme } = useTheme();
   const [isBounceDialogOpen, setIsBounceDialogOpen] = useState(false);
+  const [actionsVisible, setActionsVisible] = useState(false);
   const reminder = useMessageReminder(message.id);
 
   const {
@@ -491,7 +519,16 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
         />
       )}
 
-      <div className={rootClassName}>
+      <motion.div
+        className={rootClassName}
+        onHoverStart={() => setActionsVisible(true)}
+        onHoverEnd={() => setActionsVisible(false)}
+        onTapStart={() => setActionsVisible(true)}
+        onFocusCapture={() => setActionsVisible(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActionsVisible(false);
+        }}
+      >
         {message.pinned && <PinIndicatorComp message={message} />}
         {message.show_in_channel && <AlsoSentComp />}
         {Boolean(reminder) && reminder && (
@@ -523,15 +560,24 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
             role={isInteractive ? "button" : undefined}
             tabIndex={isInteractive ? 0 : undefined}
           >
-            {!isDeleted && <MessageActionsComp />}
-
             {isDeleted ? (
               <MessageDeletedBubbleComp />
             ) : (
               <>
-                <div
-                  className={`str-chat__message-bubble y2k-bubble ${bubbleColorClass}`}
-                >
+                <div className="y2k-bubble-action-anchor">
+                  <motion.div
+                    className="y2k-message-actions-motion"
+                    initial={false}
+                    animate={actionsVisible ? "shown" : "hidden"}
+                    variants={{
+                      shown: { opacity: 1, transition: { duration: shouldReduceMotion ? 0 : 0.1, ease: "easeOut", staggerChildren: shouldReduceMotion ? 0 : 0.035, delayChildren: shouldReduceMotion ? 0 : 0.01 } },
+                      hidden: { opacity: 0, transition: { duration: shouldReduceMotion ? 0 : 0.08, ease: "easeIn", staggerChildren: 0.015, staggerDirection: -1 } },
+                    }}
+                    style={{ pointerEvents: actionsVisible ? "auto" : "none" }}
+                  >
+                    <MessageActionsComp messageActionSet={STAGGERED_MESSAGE_ACTION_SET} />
+                  </motion.div>
+                  <div className={`str-chat__message-bubble y2k-bubble ${bubbleColorClass}`}>
                   <div className="mb-0.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                     <div className="flex min-w-0 items-center gap-1">
                       {isOwner && <Y2KMiniBadge kind="crown" />}
@@ -566,6 +612,7 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
                   <div className="y2k-bubble-content">
                     <MessageBubbleContentComp />
                   </div>
+                  </div>
                 </div>
 
                 {showReplyCountButton && (
@@ -588,7 +635,7 @@ function Y2KMessageUIInner(props: MessageUIComponentProps) {
             )}
           </div>
         </div>
-      </div>
+      </motion.div>
     </>
   );
 }
